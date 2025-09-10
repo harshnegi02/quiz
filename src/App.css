@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Make sure html and body take full screen */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+/* Full screen animated gradient background */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1a1a1a, #111827, #2c2c54, #4e54c8);
+  background-size: 400% 400%;
+  animation: bgSlide 20s ease-in-out infinite alternate;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* Gradient background animation */
+@keyframes bgSlide {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Heading */
+h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #646cff, #ff6fcf);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 2rem;
+}
+
+/* Input box */
+input {
+  border-radius: 10px;
+  padding: 0.8em;
+  width: 100%;
+  max-width: 500px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: white;
+  font-size: 1em;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: #646cff;
+  background-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 10px #646cff;
+}
+
+/* Button */
+button {
+  border-radius: 10px;
+  padding: 0.7em 1.5em;
+  font-size: 1em;
+  font-weight: 600;
+  background-color: #2a2a2a;
+  color: white;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: #3a3a3a;
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* Answer card */
+.answer-card {
+  max-width: 600px;
+  width: 100%;
+  padding: 1.5em;
+  margin-top: 1em;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  color: white;
+  font-size: 1.1em;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(-10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
